@@ -1,0 +1,156 @@
+// App.jsx - Ultimate Cyberpunk Space Iraqi Site
+import React, { useState, useEffect } from "react";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, Sphere, Torus, Box, MeshDistortMaterial } from "@react-three/drei";
+import { motion } from "framer-motion";
+import Particles from "react-tsparticles";
+
+export default function App() {
+  const [showCV, setShowCV] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
+
+  // Neon cursor
+  useEffect(() => {
+    const cursor = document.getElementById("cursor");
+    document.addEventListener("mousemove", e => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    });
+  }, []);
+
+  return (
+    <div className={`${darkMode ? "bg-gradient-to-r from-black via-purple-900 to-blue-900" : "bg-gradient-to-r from-yellow-100 via-pink-200 to-purple-100"} min-h-screen w-screen relative overflow-hidden transition-all duration-1000`}>
+
+      {/* Neon Cursor */}
+      <div id="cursor" className="w-6 h-6 rounded-full fixed pointer-events-none z-50 bg-pink-400 shadow-[0_0_20px_#ff00ff,0_0_40px_#ff00ff,0_0_60px_#ff00ff] transform -translate-x-1/2 -translate-y-1/2 transition-all"></div>
+
+      {/* Dark/Light Toggle */}
+      <button
+        onClick={() => setDarkMode(!darkMode)}
+        className="absolute top-5 right-5 z-20 px-4 py-2 bg-black/70 text-white rounded-xl shadow-lg hover:bg-black/50 transition-all"
+      >
+        {darkMode ? "وضع نهاري" : "وضع ليلي"}
+      </button>
+
+      {/* Particles Advanced */}
+      <Particles
+        options={{
+          fpsLimit: 60,
+          interactivity: { events: { onHover: { enable: true, mode: "repulse" } } },
+          particles: {
+            number: { value: 250 },
+            color: { value: ["#ff00ff","#00ffff","#ffff00"] },
+            size: { value: { min: 2, max: 7 } },
+            move: { enable: true, speed: 3, random: true, direction: "none" },
+            links: { enable: true, distance: 200, color: "#ff00ff", opacity: 0.3, width: 1.5 }
+          }
+        }}
+        className="absolute inset-0"
+      />
+
+      {/* 3D Scene */}
+      <Canvas className="absolute inset-0">
+        <ambientLight intensity={0.8} />
+        <pointLight position={[5,10,5]} color={"#ff00ff"} />
+
+        {/* Neon Torus */}
+        <Torus args={[2, 0.5, 16, 100]} scale={2}>
+          <MeshDistortMaterial color="#ff00ff" distort={0.6} speed={3} roughness={0.05} />
+        </Torus>
+
+        {/* Floating Sphere (planet style) */}
+        <Sphere args={[1.5,64,64]} position={[5,2,-5]}>
+          <MeshDistortMaterial color="#00ffff" distort={0.3} speed={1.5} roughness={0.05} />
+        </Sphere>
+
+        {/* Box Robot */}
+        <Box args={[1.5,2,1]} position={[-4,1,2]} rotation={[0.5,0.5,0]}>
+          <MeshDistortMaterial color="#ffcc00" distort={0.4} speed={2} roughness={0.05} />
+        </Box>
+
+        {/* Orbit Controls */}
+        <OrbitControls enableZoom={true} autoRotate autoRotateSpeed={0.2} />
+      </Canvas>
+
+      {!showCV ? (
+        <>
+          <motion.h1
+            initial={{ opacity:0, y:-150 }}
+            animate={{ opacity:1, y:0 }}
+            transition={{ duration:1.5, ease:"easeOut" }}
+            className="text-6xl md:text-8xl font-extrabold text-white z-10 drop-shadow-[0_0_80px_#ff00ff] text-center absolute top-1/3 w-full"
+          >
+            عالم عبودي الفضائي
+          </motion.h1>
+
+          <motion.button
+            onClick={() => setShowCV(true)}
+            whileHover={{ scale:1.2, textShadow:"0px 0px 50px #ff00ff" }}
+            className="absolute bottom-20 left-1/2 transform -translate-x-1/2 px-14 py-6 bg-pink-500 text-black font-bold rounded-3xl shadow-2xl hover:bg-pink-400 transition-all z-10"
+          >
+            افتح السيرة
+          </motion.button>
+        </>
+      ) : (
+        <div className="min-h-screen flex flex-col items-center justify-center p-10 z-10">
+          <h1 className="text-5xl md:text-6xl font-bold mb-16 text-pink-400 drop-shadow-[0_0_60px_#ff00ff]">سيرة عبودي وJeff - الفضاء الرقمي</h1>
+
+          <div className="grid md:grid-cols-2 gap-12 w-full max-w-7xl">
+            {/* عبودي */}
+            <motion.div
+              initial={{ opacity:0, x:-150 }}
+              animate={{ opacity:1, x:0 }}
+              transition={{ duration:1 }}
+              whileHover={{ scale:1.1, boxShadow:"0 0 70px #ff00ff" }}
+              className="bg-black/60 backdrop-blur-xl rounded-3xl p-10 shadow-2xl border border-pink-500 transition-all cursor-pointer"
+            >
+              <h2 className="text-3xl font-bold text-pink-300 mb-6">عبودي</h2>
+              <p className="text-gray-300 mb-4">عقل رقمي متطور، أدمج الذكاء الاصطناعي مع التأثير النفسي والمونتاج بشكل احترافي.</p>
+              <p className="text-gray-300 mb-4">مؤسس <span className="text-pink-400">مشروع 𝕏 الرقمي</span> - الإمبراطورية الرقمية السرية.</p>
+              <p className="text-gray-300 mb-4">خبير OSINT وأدوات التأثير النفسي الرقمية.</p>
+            </motion.div>
+
+            {/* Jeff */}
+            <motion.div
+              initial={{ opacity:0, x:150 }}
+              animate={{ opacity:1, x:0 }}
+              transition={{ duration:1.2 }}
+              whileHover={{ scale:1.1, boxShadow:"0 0 70px #00ffff" }}
+              className="bg-black/60 backdrop-blur-xl rounded-3xl p-10 shadow-2xl border border-cyan-500 transition-all cursor-pointer"
+            >
+              <h2 className="text-3xl font-bold text-cyan-300 mb-6">مساعد عبودي Jeff</h2>
+              <p className="text-gray-300 mb-4">مساعد رقمي استراتيجي، منظم بكل المهام، يدعم عبودي في كل المشاريع.</p>
+              <p className="text-gray-300 mb-4">خبير البرمجة، الأفكار الإبداعية، أدوات OSINT والتأثير النفسي الرقمي.</p>
+            </motion.div>
+          </div>
+
+          {/* مهارات */}
+          <motion.div className="mt-20 w-full max-w-4xl">
+            <h2 className="text-4xl font-bold text-pink-400 mb-6 drop-shadow-[0_0_50px_#ff00ff]">مهارات متقدمة</h2>
+            {[
+              { skill: "OSINT", level: 100 },
+              { skill: "مونتاج", level: 95 },
+              { skill: "ذكاء اصطناعي", level: 100 },
+              { skill: "تأثير نفسي", level: 90 },
+            ].map((s,i)=>(
+              <div key={i} className="mb-4">
+                <div className="flex justify-between mb-1 text-gray-300">
+                  <span>{s.skill}</span>
+                  <span>{s.level}%</span>
+                </div>
+                <div className="w-full bg-black/40 rounded-full h-4 backdrop-blur-sm">
+                  <motion.div
+                    initial={{ width:0 }}
+                    animate={{ width:`${s.level}%` }}
+                    transition={{ duration:1.5, delay:i*0.3 }}
+                    className="h-4 bg-pink-400 rounded-full shadow-[0_0_20px_#ff00ff]"
+                  />
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      )}
+    </div>
+  );
+}
